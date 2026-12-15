@@ -1,18 +1,62 @@
-# Taller React · Catálogo
-Requisitos: Node.js 22.12+ (o Node 20.19+), npm y navegador.
+# Taller React
+
+## Datos 
+
+- **Nombre:** Hugo Expósito Torres
+- **Grupo:** 2.º DAW
+- **Node.js:** v22.19.0
+- **Navegador:** Google Chrome.
+- **Repositorio:** https://github.com/hugoexposiito/Taller-react
+
+## Preparación del entorno
+
+Proyecto desarrollado con React 19, TypeScript, Vite y Emotion.
+
+Para instalar las dependencias y ejecutar el proyecto:
 
 ```bash
 npm install
 npm run dev
 ```
-Abre la URL que aparece en terminal y F12 → Consola. El reloj comienza pausado. Pulsa Cambiar padre +1 o Iniciar reloj. Cambia la categoría para comprobar un recálculo legítimo. El tiempo mostrado es el del último cálculo, no el del render completo. Los logs cuentan ejecuciones; Profiler mide trabajo de render, no modificaciones DOM.
 
-El proyecto inicial no usa las cuatro APIs estudiadas. Buscar/Cancelar tiene un fallo intencionado y Enfocar está pendiente. La carga artificial es únicamente didáctica. No se activa StrictMode ni React Compiler para aislar las mediciones; en aplicaciones reales conviene StrictMode. Recarga tras editar para comparar desde cero. Si la carga es demasiado baja, aumenta 3500000 a 15000000.
+## Fase 1. Diagnóstico inicial
 
-Documentación: https://es.react.dev/reference/react/memo · https://es.react.dev/reference/react/useMemo · https://es.react.dev/reference/react/useCallback · https://es.react.dev/reference/react/useRef
+### Ajuste de la carga artificial
 
-## Estilos con Emotion
-El proyecto utiliza TypeScript (TSX), `@emotion/react` y `@emotion/styled`. Los estilos están en `src/styles.ts`; los componentes estilizados se declaran fuera de App para conservar su identidad entre renders. No se necesita configuración especial de JSX porque se usa `styled` y el componente `Global`. Los ejercicios y las mediciones de la guía siguen siendo los mismos.
+Se ha modificado el límite del bucle de la función `calculate` para conseguir una duración aproximada de entre 2 y 3 segundos.
 
-## Adaptación a TypeScript
-La guía PDF sigue siendo válida: `App.jsx` pasa a `App.tsx` y `main.jsx` a `main.tsx`. Conserva los tipos al modificar las funciones. Para el reto de referencias, utiliza `useRef<HTMLInputElement>(null)` y `useRef<ReturnType<typeof setTimeout> | null>(null)`; comprueba que el identificador no sea null antes de cancelar. Ejecuta `npm run typecheck` para revisar tipos y `npm run build` para generar la compilación.
+- **Iteraciones definitivas:** 1.400.000.000.
+- **Tiempo del cálculo inicial:** 2.162,84 ms.
+- **Navegador:** Google Chrome.
+
+Este límite se mantendrá durante todas las fases de medición.
+
+### Tabla A. Ejecuciones adicionales tras cinco clics
+
+| Fase   | App | calculate | Summary | ProductList |
+|Inicial |  5  |     5     |    5    |       5     |
+
+### Tabla B. Duración del cálculo (ms)
+
+| Fase    | Carga inicial| Tiempos tras clics 1–5                          | Media   |
+| Inicial | 2162,84      | 1982,27 / 2025,96 / 4099,03 / 2014,36 / 2102,63 | 2444,85 |
+
+### Cuestiones 
+
+**Q0.** Al pulsar «Cambiar padre +1» cambia el estado `seconds` de App, incrementándose en una unidad.
+
+**Q1.** `calculate` se ejecuta porque está llamada directamente dentro del componente App. Cuando cambia el estado `seconds`, React vuelve a ejecutar App y, por tanto, también se repite el cálculo aunque la categoría no haya cambiado.
+
+**Q2.** No necesariamente cambia el DOM de Summary. El componente se ejecuta durante el render, pero como la categoría sigue siendo la misma, su contenido no cambia. El commit solo aplica al DOM los cambios necesarios.
+
+**Q3.**
+
+a) Un cálculo de 0 ms significa que la función se ha ejecutado, pero su duración es tan pequeña que la medición registra cero. «No ejecutado» significa que la función no se ha llamado.
+
+b) Los tiempos pueden variar dependiendo de los recursos del equipo, otros procesos en ejecución, el navegador y las optimizaciones internas de JavaScript.
+
+### Evidencia 
+
+Captura adjuntada de las pruebas.
+
+(evidencias/Actividad1.2.png)
