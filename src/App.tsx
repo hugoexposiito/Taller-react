@@ -1,4 +1,4 @@
-import { useState, useEffect, Profiler } from 'react';
+import { useState, useEffect, Profiler, memo, useMemo } from 'react';
 import type { ProfilerOnRenderCallback } from 'react';
 import { Global } from '@emotion/react';
 import { globalStyles, Layout, Header, Section, Controls, Stats, Button, Select, Input, ProductRow } from './styles';
@@ -20,20 +20,20 @@ function calculate(products: Product[], category: string) {
   const items = products.filter(p => category === 'Todos' || p.category === category);
   // Carga artificial y determinista para el taller. No usar en producción.
   let checksum = 0;
-for (let i = 0; i < 1400000000; i++) {
+  for (let i = 0; i < 1400000000; i++) {
     checksum += Math.sqrt((i % 997) + items.length);
   } const total = items.reduce((sum, p) => sum + p.price, 0);
   console.timeEnd('Catálogo');
   return { items, total, checksum: Math.round(checksum), ms: performance.now() - start };
 }
-function Summary({ category }: SummaryProps) {
+const Summary = memo(function Summary({ category }: SummaryProps) {
   console.count('Render Summary');
   return <Section><h2>Sección seleccionada</h2><strong>{category}</strong><p>Solo depende de la categoría.</p></Section>;
-}
-function ProductList({ items, onAdd }: ProductListProps) {
+});
+const ProductList = memo(function ProductList({ items, onAdd }: ProductListProps) {
   console.count('Render ProductList');
   return <Section><h2>Productos (primeros 8)</h2>{items.slice(0, 8).map(p => <ProductRow key={p.id}><span>{p.name} · {p.price} €</span><Button onClick={() => onAdd(p.id)}>Añadir</Button></ProductRow>)}</Section>;
-}
+});
 function SearchBox() {
   const [query, setQuery] = useState('');
   const [running, setRunning] = useState(false);
