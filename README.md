@@ -447,32 +447,32 @@ He utilizado ChatGPT como apoyo para resolver dudas, comprender los conceptos y 
 
 ### Fase 1. Diagnóstico inicial
 
-- `evidencias/Actividad1.2.png`: diagnóstico inicial con cinco clics.
--   ![Diagnóstico inicial](evidencias/Actividad1.2.png)
+- [Actividad1.2.png](evidencias/Actividad1.2.png): diagnóstico inicial con cinco clics.
+- [![Diagnóstico inicial](evidencias/Actividad1.2.png)](evidencias/Actividad1.2.png)
 
 ### Fase 2. memo
 
-- `evidencias/Actividad2.1.png`: mediciones de memo con cinco clics y contadores de los componentes.
-- `evidencias/Actividad2.3.png`: pruebas de Object.is() en la consola del navegador.
+- [Actividad2.1.png](evidencias/Actividad2.1.png): mediciones de memo con cinco clics y contadores de los componentes.
+- [Actividad2.3.png](evidencias/Actividad2.3.png): pruebas de Object.is() en la consola del navegador.
 
 ### Fase 3. useMemo
 
-- `evidencias/Actividad3.1.png`: mediciones después de aplicar useMemo.
-- `evidencias/1Prueba3.2.png`: experimento con dependencias vacías.
-- `evidencias/Category3.2.png`: comprobación del cambio de categoría con dependencias vacías.
-- `evidencias/category-seconds3.2.png`: experimento incluyendo seconds en las dependencias.
-- `evidencias/Reloj3.2.png`: comprobación del reloj con las dependencias restauradas.
-- `evidencias/Recarga3.3.png`: tiempo inicial de la tarjeta y de la consola.
-- `evidencias/2Prueba3.3.png`: comprobación de la tarjeta después de los clics.
-- `evidencias/3Prueba3.3.png`: comprobación del nuevo tiempo después de cambiar la categoría.
-- `evidencias/Actividad3.4.png`: ejecuciones al cambiar entre categorías.
-- `evidencias/Actividad3.5.png`: contadores de ProductList después de cinco clics.
+- [Actividad3.1.png](evidencias/Actividad3.1.png): mediciones después de aplicar useMemo.
+- [1Prueba3.2.png](evidencias/1Prueba3.2.png): experimento con dependencias vacías.
+- [Category3.2.png](evidencias/Category3.2.png): comprobación del cambio de categoría con dependencias vacías.
+- [category-seconds3.2.png](evidencias/category-seconds3.2.png): experimento incluyendo seconds en las dependencias.
+- [Reloj3.2.png](evidencias/Reloj3.2.png): comprobación del reloj con las dependencias restauradas.
+- [Recarga3.3.png](evidencias/Recarga3.3.png): tiempo inicial de la tarjeta y de la consola.
+- [2Prueba3.3.png](evidencias/2Prueba3.3.png): comprobación de la tarjeta después de los clics.
+- [3Prueba3.3.png](evidencias/3Prueba3.3.png): comprobación del nuevo tiempo después de cambiar la categoría.
+- [Actividad3.4.png](evidencias/Actividad3.4.png): ejecuciones al cambiar entre categorías.
+- [Actividad3.5.png](evidencias/Actividad3.5.png): contadores de ProductList después de cinco clics.
 
 ### Fase 4. useCallback
 
-- `evidencias/Actividad4.1.png`: comparación de resultados y referencias de dos funciones.
-- `evidencias/Actividad4.2.png`: contadores después de aplicar useCallback y realizar cinco clics.
--   ![Optimización final con useCallback](evidencias/Actividad4.2.png)
-- `evidencias/Cesta4.2.png`: comprobación de la cesta después de añadir tres productos.
-- `evidencias/Actividad4.3A.png`: experimento pasando un array nuevo a ProductList.
-- `evidencias/Actividad4.4B.png`: experimento eliminando temporalmente memo de ProductList.
+- [Actividad4.1.png](evidencias/Actividad4.1.png): comparación de resultados y referencias de dos funciones.
+- [Actividad4.2.png](evidencias/Actividad4.2.png): contadores después de aplicar useCallback y realizar cinco clics.
+- [![Optimización final con useCallback](evidencias/Actividad4.2.png)](evidencias/Actividad4.2.png)
+- [Cesta4.2.png](evidencias/Cesta4.2.png): comprobación de la cesta después de añadir tres productos.
+- [Actividad4.3A.png](evidencias/Actividad4.3A.png): experimento pasando un array nuevo a ProductList.
+- [Actividad4.4B.png](evidencias/Actividad4.4B.png): experimento eliminando temporalmente memo de ProductList.
