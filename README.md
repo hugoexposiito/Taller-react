@@ -448,7 +448,6 @@ He utilizado ChatGPT como apoyo para resolver dudas, comprender los conceptos y 
 ### Fase 1. Diagnóstico inicial
 
 - [Actividad1.2.png](evidencias/Actividad1.2.png): diagnóstico inicial con cinco clics.
-- [![Diagnóstico inicial](evidencias/Actividad1.2.png)](evidencias/Actividad1.2.png)
 
 ### Fase 2. memo
 
@@ -472,7 +471,6 @@ He utilizado ChatGPT como apoyo para resolver dudas, comprender los conceptos y 
 
 - [Actividad4.1.png](evidencias/Actividad4.1.png): comparación de resultados y referencias de dos funciones.
 - [Actividad4.2.png](evidencias/Actividad4.2.png): contadores después de aplicar useCallback y realizar cinco clics.
-- [![Optimización final con useCallback](evidencias/Actividad4.2.png)](evidencias/Actividad4.2.png)
 - [Cesta4.2.png](evidencias/Cesta4.2.png): comprobación de la cesta después de añadir tres productos.
 - [Actividad4.3A.png](evidencias/Actividad4.3A.png): experimento pasando un array nuevo a ProductList.
 - [Actividad4.4B.png](evidencias/Actividad4.4B.png): experimento eliminando temporalmente memo de ProductList.
